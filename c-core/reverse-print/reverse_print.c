@@ -9,7 +9,7 @@ int ft_strlen(char *str)
 int	main(int argc, char **argv)
 {
 	if(argc == 2){
-	for(int i = ft_strlen(argv[1]) - 1 ; i >= 0 ; i--)
+	for(int i = ft_strlen(argv[1]); i --> 0 ;)
 		write(1, &argv[1][i], 1);
 	write(1,"\n", 1);
 	}
