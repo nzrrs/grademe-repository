@@ -1,23 +1,19 @@
 #include <stddef.h>
 
-int match(int c, const char *reject)
-{
-	int i = 0;
-	while(reject[i])
-	{
-		if(reject[i] == c)
-			return 1;
-		i++;
-	}
-	return 0;
-}
 size_t	gm_strcspn(const char *s, const char *reject)
 {
-int i = 0;	
+	int i = 0;
+	int seen[265] = {0};
 
-while(s[i] && !match(s[i], reject))
-{
-	i++;
-}
-return i;
+	while (reject[i])
+	{
+		unsigned char c = reject[i];
+		if(!seen[c])
+			seen[c] = 1;
+		i++;
+	}
+	i = 0;
+	while(s[i] && !seen[(unsigned char )s[i]])
+		i++;
+	return i;
 }
