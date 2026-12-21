@@ -11,10 +11,9 @@ char	*gm_strstr(const char *haystack, const char *needle)
 			while(needle[j] && haystack[i + j] == needle[j])
 				j++;
 		}
-		if(!needle[j]){
+		if(!needle[j])
 			return (char *)&haystack[i];
-		}
 		i++;
 	}
-	return (NULL);
+	return NULL;
 }
