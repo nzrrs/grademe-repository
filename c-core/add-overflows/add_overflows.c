@@ -4,7 +4,7 @@
 int	add_overflows(int a, int b)
 {
     long total = a + b;
-    if(total - a != b){
+    if((total - a) != b){
          return 1;
     }
 	return (0);
